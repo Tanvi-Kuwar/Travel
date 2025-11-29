@@ -1,0 +1,768 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap');
+
+:root{
+    --main-color:#8e44ad;
+    --black:#222;
+    --white:#fff;
+    --light-black:#777;
+    --light-white:#fff9;
+    --dark-bg:rgba(0,0,0,0.7);
+    --light-bg:#eee;
+    --border:0.1rem solid var(--black);
+    --box-shadow:0 0.5rem 1rem rgba(0,0,0,0.1);
+    --text-shadow:0 1.5rem 3rem rgba(0,0,0,0.3);
+}
+
+*{
+    font-family: Poppins, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+    border: none;
+    text-decoration: none;
+    text-transform: capitalize;
+}
+
+body {
+      height: 2000px; /* just to simulate long scroll */
+      font-family: Arial;
+    }
+    
+html{
+    font-size:62.5%;
+    overflow-x:hidden;
+}
+
+html::-webkit-scrollbar{
+    width: 1rem;
+}
+
+html::-webkit-scrollbar-track{
+    background: var(--white);
+}
+
+html::-webkit-scrollbar-thumb{
+    background: var(--main-color);
+}
+section{
+    padding:5rem 10%;
+}
+
+@keyframes fadeIn{
+    0%{
+        transform: scale(0);
+        opacity:0;
+    }
+}
+
+
+#chatbot-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #9333ea;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      z-index: 999;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #chatbot {
+      display: none;
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 320px;
+      max-height:600px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      z-index: 999;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #chat-header {
+      background-color: #9333ea;
+      color: white;
+      padding: 10px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #chat-body {
+      padding: 10px;
+      flex:1;
+      height:250px;
+      overflow-y: auto;
+      background: #f9f9f9;
+    }
+
+    #chat-input-area {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    #chat-input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+    }
+
+    #chat-input-area button {
+      padding: 10px 15px;
+      background: #9333ea;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    #chat-input-area button:hover {
+      background: #7a2cbb;
+    }
+
+
+
+
+/* About Page */
+.heading{
+    background-size: cover !important;
+    background-position: center !important;
+    padding-top: 10rem;
+    padding-bottom:15rem;
+    align-items: center;
+    text-align: center;
+    /*
+    position: relative;
+    top: -100px;
+    */
+    justify-content: center;
+}
+
+.heading h1{
+    font-size:10rem;
+    text-transform: uppercase;
+    color: var(--white);
+    text-shadow: var(--text-shadow);
+}
+
+
+
+
+
+
+
+.btn{
+    display: inline-block;
+    background: var(--black);
+    margin-top: 1rem;
+    color: var(--white);
+    font-size: 1.7rem;
+    padding: 1rem 3rem;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background: var(--main-color);
+    
+}
+.heading-title{
+    font-size: 6rem;
+    color: var(--black);
+    text-align: center;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+}
+.header{
+    position: sticky;
+    top:0; left:0;right:0;
+    z-index: 1000;
+    background-color:var(--white);
+    display: flex;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    align-items: center;
+    box-shadow: var(--box-shadow);
+    justify-content: space-between;
+}
+
+.header .logo{
+    font-size: 3rem;
+    color: var(--main-color);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.header .navbar a{
+    font-size: 2rem;
+    margin-left:2rem;
+    color: var(--black);
+}
+
+.header .navbar a:hover{
+    color: var(--main-color);
+}
+
+#menu-btn{
+    display: none;
+    font-size: 2.5rem;
+    color: var(--black);
+    cursor: pointer;
+}
+
+.home{
+    padding:0;
+}
+
+.home .slide{
+    text-align: center;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover !important;
+    background-position: center !important;
+    min-height:60rem;
+}
+
+.home .slide .content{
+    width:85rem;
+}
+
+.home .swiper-slide-active .content{
+    display:inline-block;
+    position: relative;
+    top:-100px;
+}
+
+.home .slide .content span{
+    font-size: 2.2rem;
+    color: var(--light-color);
+    display:block;
+    padding-bottom: 1rem;
+    animation:fadeIn 0.2s linear backwards 0.2s;
+}
+
+.home .slide .content h3{
+    font-size: 6vw;
+    color: var(--white);
+    padding: 1rem 0;
+    text-transform: uppercase;
+    line-height: 1;
+    text-shadow: var(--text-shadow);
+    animation:fadeIn 0.2s linear backwards 0.4s;
+}
+
+.home .slide .content btn{
+    animation:fadeIn 0.2s linear backwards 0.6s;
+}
+
+.home .swiper-button-next,
+.home .swiper-button-prev{
+    top:inherit;
+    left:inherit;
+    bottom:0;
+    right:0;
+    height:7rem;
+    width:7rem;
+    background: var(--white);
+    color:var(--black);
+}
+
+.home .swiper-button-next:hover,
+.home .swiper-button-prev:hover{
+    background: var(--main-color);
+    color: var(--white);
+}
+
+.home .swiper-button-next::after,
+.home .swiper-button-prev::after{
+    font-size: 2rem;
+}
+
+.home .swiper-button-prev{
+    right:7rem;
+}
+.services .box-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
+.services .box-container .box{
+    background-color: var(--main-color);
+    padding: 3rem 2rem;
+    text-align: center;
+}
+.services .box-container .box:hover{
+    background-color: var(--white);
+    color: var(--main-color);
+}
+
+.services .box-container .box img{
+    width: 7rem;
+    height: 7rem;
+}
+.services .box-container .box h3{
+    color: var(--white);
+    font-size: 1.7rem;
+    padding-top: 1rem;
+}
+
+
+.home-about{
+    display:flex;
+    align-items: center;
+    flex-wrap:wrap;
+}
+
+.home-about .image{
+    flex:1 1 41rem;
+}
+
+.home-about .image img{
+    width: 600px;
+    height: 500px;
+}
+
+.home-about .content{
+    flex:1 1 41rem;
+    padding: 3rem;
+    background: var(--light-bg);
+}
+
+.home-about .content h3{
+    font-size: 3rem;
+    color: var(--black);
+}
+.home-about .content p{
+    font-size: 1.5rem;
+    padding:1rem 0;
+    line-height:2;
+    color: var(--black);
+}
+
+.home-packages{
+    background: var(--light-bg);
+}
+
+
+
+.home-packages .heading{
+    font-size: 6rem;
+    margin: 1rem 0; 
+    padding: 0;     
+    line-height: 1.2;
+    margin-bottom: 5rem;
+}
+
+.home-packages .box-container .box{
+    border:1rem solid var(--black);
+    box-shadow: var(--box-shadow);
+    background: var(--white);
+}
+.home-packages .box-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap:3rem;
+}
+
+.home-packages .box-container .box .image img{
+    width:366px;
+    height:366px;
+    object-fit:cover;
+    transition: 0.2s linear;
+}
+
+.home-packages .box-container .box .content{
+    padding:2rem;
+    text-align: center;
+}
+
+.home-packages .box-container .box .content h3{
+    font-size: 2.5rem;
+    color:var(--light-black);
+}
+
+.home-packages .box-container .box .content p{
+    font-size: 1.5rem;
+    color: var(--light-black);
+    line-height: 2;
+    padding:1rem 0;
+}
+
+
+.home-packages .load-more{
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.home-offer{
+    text-align: center;
+}
+
+.home-offer .content{
+    max-width:70rem;
+    margin:0 auto;
+}
+
+.home-offer .content h3{
+    font-size:3.5rem;
+    text-transform: uppercase;
+    color:var(--black);
+}
+
+.home-offer .content p{
+    font-size:1.5rem;
+    color:var(--light-black);
+    line-height: 2;
+    padding:1rem 0;
+}
+
+.about{
+    display:flex;
+    align-items:center;
+    flex-wrap: wrap;
+    gap:3rem;
+}
+
+.about .image{
+    flex:1 1 41rem;
+}
+
+.about .image img{
+    width:100%;
+}
+
+.about .content{
+    flex:1 1 41rem;
+    text-align:center;
+}
+
+.about .content h3{
+    font-size: 3rem;
+    color:var(--black);
+}
+
+.about .content p{
+    font-size: 1.5rem;
+    color:var(--light-black);
+    line-height:2;
+    padding:1rem 0;
+}
+
+.about .content .icons-container{
+    margin-top: 2rem;
+    display:flex;
+    flex-wrap:wrap;
+    gap:1.5rem;
+    align-items:flex-end;
+}
+
+.about .content .icons-container .icons{
+    background:var(--light-bg);
+    padding:2rem;
+}
+
+.about .content .icons-container .icons i{
+    font-size: 4rem;
+    margin-bottom:1rem;
+    color:var(--main-color);
+}
+
+.about .content .icons-container .icons span{
+    font-size: 1.5rem;
+    color: var(--light-black);
+    display: block;
+}
+
+.reviews {
+  background: var(--light-bg);
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.reviews .heading-title {
+  font-size: 3rem;
+  color: var(--black);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+.reviews-slider {
+  padding: 2rem 0;
+}
+
+.reviews .swiper-slide {
+  background: var(--white);
+  border: 0.5rem solid var(--main-color);
+  box-shadow: var(--box-shadow);
+  padding: 2rem;
+  border-radius: 1rem;
+  text-align: center;
+}
+
+.reviews .swiper-slide .stars {
+  margin-bottom: 1rem;
+  color: var(--main-color);
+  font-size: 1.5rem;
+}
+
+.reviews .swiper-slide p {
+  font-size: 1.4rem;
+  color: var(--light-black);
+  margin: 1rem 0;
+}
+
+.reviews .swiper-slide h3 {
+  font-size: 2rem;
+  color: var(--black);
+  margin: 0.5rem 0;
+}
+
+.reviews .swiper-slide span {
+  font-size: 1.2rem;
+  color: var(--main-color);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.reviews .swiper-slide img {
+  height: 7rem;
+  width: 7rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+
+.booking .book-form{
+    padding:2rem;
+    background:var(--light-bg);
+}
+
+.booking .book-form .flex{
+    display: flex;
+    flex-wrap:wrap;
+    gap:2rem;
+}
+
+.booking .book-form .flex .inputBox{
+    flex:1 1 41rem;
+}
+
+.booking .book-form .flex .inputBox input{
+    width:100%;
+    padding:1.2rem 1.4rem;
+    font-size:1.6rem;
+    color:var(--light-black);
+    text-transform: none;
+    margin-top:1.5rem;
+    border:var(--border);
+}
+
+.booking .book-form .flex .inputBox input:focus{
+    background:var(--black);
+    color:var(--white);
+}
+
+.booking .book-form .flex .inputBox input:focus::placeholder{
+    background:var(--black);
+    color:var(--light-white);
+}
+
+.booking .book-form .flex .inputBox span{
+    font-size: 1.5rem;
+    color: var(--light-black);
+}
+.booking .book-form .btn{
+    margin-top: 2rem;
+}
+
+
+
+
+
+
+
+
+
+
+
+#searchInput {
+  display: none;
+  width: 100%;
+  height: 40px;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: 2px solid #a855f7;
+  border-radius: 25px;
+  outline: none;
+  box-sizing: border-box;
+  background-color: white;
+  box-shadow: none;
+  margin: 0; 
+}
+
+/* When .active is added, show input */
+#searchInput.active {
+  display: block;
+}
+
+/* Hide search icon when input is visible */
+#searchIcon.hidden {
+  display: none;
+}
+
+#searchIcon {
+  font-size: 15px;
+  cursor: pointer;
+  color: #a855f7;
+  margin-left: 20px;
+}
+
+.autocomplete-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.autocomplete-items {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 0 0 10px 10px;
+  z-index: 99;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.autocomplete-items div {
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.autocomplete-items div:hover {
+  background-color: #e9d5ff;
+}
+
+
+
+.footer{
+    background: url('../images/footer-image.jpeg') no-repeat;
+    background-size: cover;
+    background-position: center;
+    
+}
+
+.footer .box-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+    gap:3rem;
+}
+
+.footer .box-container .box h3{
+    color: var(--white);
+    font-size: 2.5rem;
+    padding-bottom: 2rem;
+}
+.footer .box-container .box a{
+    color: var(--light-white);
+    font-size: 1.5rem;
+    padding-bottom: 1rem;
+    display: block;
+}
+
+.footer .box-container .box a i{
+    color:var(--main-color);
+    padding-right: 0.5rem;
+    transition:0.2s linear;
+}
+.footer .box-container .box a:hover i{
+     padding-right: 2rem;
+
+}
+
+.footer .credit{
+    text-align: center;
+    padding-top: 3rem;
+    margin-top:3rem;
+    border-top:0.1rem solid var(--light-white);
+    color: var(--white);
+    font-size: 2rem;
+}
+
+.footer .credit span{
+    color: var(--main-color);
+}
+
+/* Responsive Media Queries */
+
+@media (max-width: 1200px){
+    section{
+        padding: 3rem 5%;
+    }
+}
+
+@media (max-width: 991px){
+    html{
+        font-size: 55%;
+    }
+    section{
+        padding: 3rem 2rem;
+    }
+    .home .slide .content h3{
+        font-size: 10vw;
+    }
+}
+
+@media (max-width: 768px){
+    #menu-btn{
+        display: inline-block;
+        transition: 0.2s linear;
+    }
+
+    #menu-btn.fa-times{
+        transform: rotate(180deg);
+        color: var(--main-color);
+    }
+
+    .header .navbar{
+        position: absolute;
+        top: 99%;left: 0; right: 0;
+        background-color: var(--white);
+        border-top: var(--border);
+        padding: 2rem;
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    }
+
+    .header .navbar.active{
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .header .navbar a{
+        display: block;
+        margin: 2rem;
+        text-align: center;
+    }
+
+    .booking .book-form .flex .inputBox {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 450px){
+    html{
+        font-size: 50%;
+    }
+    .heading-title{
+        font-size: 3.5rem;
+    }
+}

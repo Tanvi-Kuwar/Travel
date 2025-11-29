@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Travel Website</title>
+  <style>
+    body {
+      height: 2000px; /* just to simulate long scroll */
+      font-family: Arial;
+    }
+
+    #chatbot-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #9333ea;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      z-index: 999;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #chatbot {
+      display: none;
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 320px;
+      max-height: 400px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      z-index: 999;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #chat-header {
+      background-color: #9333ea;
+      color: white;
+      padding: 10px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #chat-body {
+      padding: 10px;
+      height: 250px;
+      overflow-y: auto;
+      background: #f9f9f9;
+    }
+
+    #chat-input-area {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    #chat-input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+    }
+
+    #chat-input-area button {
+      padding: 10px 15px;
+      background: #9333ea;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Chatbot Toggle Button -->
+  <div id="chatbot-button" onclick="toggleChatbot()">💬 Chat</div>
+
+  <!-- Chatbot Widget -->
+  <div id="chatbot">
+    <div id="chat-header">TravelBot ✈️ <span onclick="toggleChatbot()">×</span></div>
+    <div id="chat-body"></div>
+    <div id="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Ask me anything..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleChatbot() {
+      const bot = document.getElementById("chatbot");
+      bot.style.display = bot.style.display === "block" ? "none" : "block";
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("chat-input");
+      const chatBody = document.getElementById("chat-body");
+
+      const userMessage = input.value.trim();
+      if (!userMessage) return;
+
+      chatBody.innerHTML += `<div><strong>You:</strong> ${userMessage}</div>`;
+
+      const botResponse = getBotResponse(userMessage);
+      chatBody.innerHTML += `<div><strong>TravelBot:</strong> ${botResponse}</div>`;
+
+      input.value = "";
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function getBotResponse(message) {
+      if (message.toLowerCase().includes("package")) {
+        return "We offer packages for Goa, Manali, Kerala & more!";
+      } else if (message.toLowerCase().includes("contact")) {
+        return "You can contact us at travelbuddy@example.com 📧";
+      } else {
+        return "I'm here to help you plan your dream trip! 🌍";
+      }
+    }
+  </script>
+</body>
+</html>

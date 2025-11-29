@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+
+
+    <!--swiper css link -->
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <!-- font awesome cdn link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- custom css file link -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- <link rel="stylesheet" href="css/chatbot.css"> -->
+</head>
+<body>
+   
+<!--header section starts-->
+
+<section class="header">
+    <a href="home.php" class="logo">travel</a>
+
+    
+    <div class="autocomplete-container" id="searchBox">
+    <input type="text" id="searchInput" placeholder="Search destinations..." autocomplete="off" />
+    <div id="autocomplete-list" class="autocomplete-items"></div>
+  </div>
+
+
+
+    <nav class="navbar">
+        <a href="home.php">home</a>
+        <a href="about.php">about</a>
+        <a href="package.php">package</a>
+        <a href="book.php">book</a>
+        <a href="contact.php">contact</a>
+    </nav>
+
+    <div id="searchIcon" class="fas fa-search"></div>
+
+    <div id="menu-btn" class="fas fa-bars"></div>
+</section>
+<!--header section ends-->
+
+
+  <!-- Chatbot Toggle Button -->
+  <div id="chatbot-button" onclick="toggleChatbot()">💬 Chat</div>
+
+  <!-- Chatbot Widget -->
+  <div id="chatbot">
+    <div id="chat-header">TravelBot ✈️ <span onclick="toggleChatbot()">×</span></div>
+    <div id="chat-body"></div>
+    <div id="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Ask me anything..." />
+      <button class="composer-btn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+
+<!--home section starts-->
+
+<section class="home">
+    <div class="swiper home-slider">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide slide" style="background:url(images/pexels-te-lensfix-380994-1371360.jpg) no-repeat;">
+                <div class="content">
+                    <span>explore, discover, travel</span>
+                    <h3>travel around the world</h3>
+                    <a href="package.php" class="btn">find my trip</a>
+                </div>
+            </div>
+
+           
+            <div class="swiper-slide slide" style="background:url(images/pexels-cliford-mervil-988071-2398220.jpg)no-repeat;">
+                <div class="content">
+                    <span>explore, discover, travel</span>
+                    <h3>discover new places</h3>
+                    <a href="package.php" class="btn">discover more</a>
+                </div>
+            </div>
+
+            
+            <div class="swiper-slide slide" style="background:url(images/pexels-pixabay-237272.jpg) no-repeat;">
+                <div class="content">
+                    <span>explore, discover, travel</span>
+                    <h3>make your tour worthwhile</h3>
+                    <a href="package.php" class="btn">discover more</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+
+    </div>
+</section>
+<!--home section ends-->
+<!--service section starts-->
+<section class="services">
+
+    <h1 class="heading-title">our services</h1>
+
+    <div class="box-container">
+
+        <div class="box">
+           <!-- <img src="images/hiking.png" style="font-size: 4rem; color: white; margin-bottom: 1rem;"alt="">-->
+            <!--<i class="fas fa-cog" style="font-size: 4rem; color: white; margin-bottom: 1rem;"></i>-->
+            <!--<img src="images/hiking.png" style="width: 64px; height: 64px; margin-bottom: 1rem;" />-->
+            <img src="images/mountain.png" >
+            <h3>adventure</h3>
+            
+        </div>
+
+        <div class="box">
+            <img src="images/guide.png" alt="">
+            <h3 >tour guide</h3>
+        </div>
+
+        <div class="box">
+            <img src="images/hiking.png" alt="">
+            <h3>trekking</h3>
+            
+        </div>
+
+        <div class="box">
+            <img src="images/fire.png" alt="">
+            <h3>camp fire</h3>
+            
+        </div>
+
+        <div class="box">
+            <img src="images/tour.png" style="width:70px;height:70px;"alt="">
+            <h3>off road</h3>
+           
+        </div>
+
+        
+        <div class="box">
+            <img src="images/travel-bag.png" alt="">
+            <h3>camping</h3>
+           
+        </div>
+    </div>
+</section>
+<!--service section ends-->
+
+<!--about section starts-->
+
+<section class="home-about">
+    <div class="image">
+        <img src="images/Laugavegur-4-scaled.webp" alt="About Image">
+    </div>
+
+    <div class="content">
+     <h3>about us</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellendus aliquid, quisquam tempore totam debitis perspiciatis nam.
+        Excepturi quidem praesentium assumenda animi? Reprehenderit eos pariatur repellendus doloremque obcaecati sequi velit porro!</p>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellendus aliquid, quisquam tempore totam debitis perspiciatis nam.
+        Excepturi quidem praesentium assumenda animi? Reprehenderit eos pariatur repellendus doloremque obcaecati sequi velit porro!</p>
+       
+        <a href="about.html" class="btn">read more</a>
+    </div>
+
+   
+</section>
+<!--about section ends-->
+
+
+ 
+
+<!--home packages section starts-->
+<section class="home-packages">
+    <h1 class="heading">our packages</h1>
+    <div class="box-container">
+        <div class="box" id="Paris">
+            <div class="image">
+                <img src="images/pexels-clickerhappy-597049.jpg"alt="">
+            </div>
+            <div class="content">
+                <h3>Paris</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. </p>
+                <a href="book_form.html" class="btn">book now</a>
+            </div>
+        </div>
+
+        <div class="box" id="Leh Ladakh">
+            <div class="image">
+                <img src="images/pexels-cesar-lopez-1231652291-32755677.jpg" alt="">
+            </div>
+            <div class="content">
+                <h3>Leh Ladakh</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                <a href="book_form.html" class="btn">book now</a>
+            </div>
+        </div>
+
+        <div class="box" id="Kerala">
+            <div class="image">
+                <img src="images/pexels-darshan394-1173777.jpg" alt="">
+            </div>
+            <div class="content">
+                <h3>Kerala</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                <a href="book_form.html" class="btn">book now</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="load-more"><a href="package.html" class="btn">load more</a></div>
+</section>
+<!--home packages section ends-->
+
+<!--home offer section starts-->
+
+<section class="home-offer">
+    <div class="content">
+        <h3>upto 50% off</h3>
+        <p>
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Vel quam facere animi omnis fuga sapiente, 
+            laborum ipsa voluptas accusamus amet, placeat quas reiciendis non voluptate repellendus nihil distinctio eos rem.
+        </p>
+        <a href="book_form.php" class="btn">book now</a>
+    </div>
+</section>
+<!--home offer section ends-->
+
+
+
+
+
+
+
+
+
+
+
+
+<!--footer section starts-->
+.
+<section class="footer">
+
+    <div class="box-container">
+
+        <div class="box">
+            <h3>quick links</h3>
+            <a href="home.php"><i class="fas fa-angle-right"></i> home</a>
+            <a href="about.php"><i class="fas fa-angle-right"></i> about</a>
+            <a href="package.php"><i class="fas fa-angle-right"></i> package</a>
+            <a href="book.php"><i class="fas fa-angle-right"></i> book</a>
+            <a href="contact.php"><i class="fas fa-angle-right"></i> contact</a>
+        </div>
+
+        <div class="box">
+            <h3>extra links</h3>
+            <a href="#"><i class="fas fa-angle-right"></i>ask questions</a>
+            <a href="#"><i class="fas fa-angle-right"></i>about us</a>
+            <a href="#"><i class="fas fa-angle-right"></i>privacy policy</a>
+            <a href="#"><i class="fas fa-angle-right"></i>terms of use</a>
+        </div>
+
+        <div class="box">
+            <h3>contact info</h3>
+            <a href="#"><i class="fas fa-phone"></i> +123-456-7890 </a>
+            <a href="#"><i class="fas fa-phone"></i> +111-222-3333 </a>
+            <a href="#"><i class="fas fa-envelope"></i> kuwartanvi55@gmail.com </a>
+            <a href="#"><i class="fas fa-map"></i> amalner, maharshtra, india - 525401 </a>
+        </div>
+
+        <div class="box">
+            <h3>follow us</h3>
+            <a href="#"><i class="fab fa-facebook-f"></i>facebook</a>
+            <a href="#"><i class="fab fa-twitter"></i>twitter</a>
+            <a href="#"><i class="fab fa-instagram"></i>instagram</a>
+            <a href="#"><i class="fab fa-linkedin"></i>linkedin</a>
+
+        </div>
+    </div>
+    <div class="credit"> created by <span>Tanvi Kuwar </span>| all rights reserved!</div>
+
+</section>
+
+
+<!--footer section ends-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--swiper js link-->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<!--custom js file link -->
+    <script src="js/script.js"></script>
+
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
